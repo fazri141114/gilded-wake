@@ -1,0 +1,80 @@
+/* The Gilded Wake — style.css: the page around the chart.
+   Parchment, ink and brass; the sea does the colour work. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #10222e;
+  color: #e9dcbc;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#frame { max-width: 1310px; margin: 0 auto; padding: 10px 14px 16px; }
+
+#masthead {
+  display: flex; align-items: baseline; gap: 22px; flex-wrap: wrap;
+  border-bottom: 2px solid #d9a441; padding-bottom: 7px; margin-bottom: 10px;
+}
+#masthead .title { font-size: 27px; letter-spacing: 3px; font-weight: 700; color: #f0d48a; }
+#masthead .sub { font-size: 13.5px; font-style: italic; opacity: 0.85; }
+.mast-stats { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+.mast-stats b { color: #f0d48a; }
+
+#main-row { display: flex; gap: 12px; align-items: flex-start; }
+
+#chart-wrap { position: relative; flex: 0 0 auto; }
+#game-canvas {
+  display: block; width: 960px; height: 720px;
+  border: 3px solid #d9a441; border-radius: 4px; background: #17617d;
+  cursor: crosshair;
+}
+
+#panel { flex: 1 1 auto; min-width: 270px; display: flex; flex-direction: column; gap: 10px; }
+.card {
+  background: #18303f; border: 1px solid #3c5a6b; border-radius: 6px;
+  padding: 10px 12px;
+}
+.card h2 { margin: 0 0 8px; font-size: 15px; letter-spacing: 1.5px; color: #f0d48a; }
+.hidden { display: none !important; }
+.dim { opacity: 0.65; }
+.small { font-size: 12px; }
+
+.bar-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-bottom: 6px; }
+.bar { flex: 1; height: 10px; background: #0a1822; border: 1px solid #3c5a6b; border-radius: 5px; overflow: hidden; }
+#hull-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #9fc46a, #c9d977); transition: width 0.2s; }
+
+.kv { display: flex; justify-content: space-between; font-size: 13.5px; padding: 2.5px 0; border-bottom: 1px dotted rgba(233,220,188,0.18); }
+.kv:last-child { border-bottom: none; }
+
+#hold-list, #log-list { list-style: none; margin: 0; padding: 0; font-size: 13.5px; }
+#hold-list li { display: flex; justify-content: space-between; padding: 2.5px 0; border-bottom: 1px dotted rgba(233,220,188,0.18); }
+#hold-list li:last-child { border-bottom: none; }
+#log-list { max-height: 168px; overflow-y: auto; }
+#log-list li { padding: 2.5px 0; border-bottom: 1px dotted rgba(233,220,188,0.14); font-size: 12.8px; }
+#log-list li:first-child { color: #f0d48a; }
+
+.trade-row {
+  display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; align-items: center;
+  font-size: 13px; padding: 3.5px 0; border-bottom: 1px dotted rgba(233,220,188,0.18);
+}
+.trade-row .price { opacity: 0.85; font-size: 12.5px; }
+button {
+  font-family: inherit; font-size: 12.5px; cursor: pointer;
+  background: #d9a441; color: #241a08; border: 1px solid #8a6a24; border-radius: 4px;
+  padding: 3px 9px; font-weight: 700;
+}
+button:hover { background: #f0c268; }
+button:disabled { opacity: 0.4; cursor: default; }
+.port-actions { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+#port-msg { min-height: 15px; color: #9fc46a; }
+
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: rgba(10, 24, 34, 0.82); padding: 30px 60px; z-index: 5;
+}
+.overlay h1 { font-size: 40px; letter-spacing: 4px; color: #f0d48a; margin: 0 0 12px; }
+.overlay p { max-width: 560px; font-size: 15.5px; line-height: 1.5; }
+.overlay .keys { font-size: 13.5px; opacity: 0.85; }
+.overlay button { font-size: 16px; padding: 9px 26px; margin-top: 12px; }

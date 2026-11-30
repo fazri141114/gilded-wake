@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Gilded Wake — a pirate trading &amp; broadside game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <header id="masthead">
+    <div class="title">THE GILDED WAKE</div>
+    <div class="sub">Fill the strongbox to <span id="hud-goal">600</span> doubloons of worth before the season turns.</div>
+    <div class="mast-stats">
+      <span>Day <b id="hud-day">1</b> of 30</span>
+      <span>Purse <b id="hud-gold">0</b> doubloons</span>
+      <span>Worth <b id="hud-worth">0</b></span>
+    </div>
+  </header>
+
+  <div id="main-row">
+    <div id="chart-wrap">
+      <canvas id="game-canvas" width="960" height="720"></canvas>
+      <div id="start-overlay" class="overlay">
+        <h1>The Gilded Wake</h1>
+        <p>A season of wind, cargo and cannon on a charted sea. Buy cheap where a
+        good is plentiful, sell dear where it is scarce, keep a crew that can
+        work the guns, and mind the hunters flying dark red.</p>
+        <p class="keys">Steer with <b>A</b>/<b>D</b> or the arrow keys &middot; raise and
+        lower sail with <b>W</b>/<b>S</b> &middot; aim with the mouse &middot; fire with a
+        click or <b>Space</b> &middot; dock by sailing slow into a harbour.</p>
+        <button id="set-sail" type="button">Set Sail</button>
+      </div>
+      <div id="end-overlay" class="overlay hidden">
+        <h1 id="end-title">The Season Ends</h1>
+        <p id="end-text"></p>
+        <button id="again-btn" type="button">Sail Another Season</button>
+      </div>
+    </div>
+
+    <aside id="panel">
+      <section class="card" id="ship-card">
+        <h2>Your Brig</h2>
+        <div class="bar-row"><span>Hull</span><div class="bar"><div id="hull-bar"></div></div><b id="hull-text"></b></div>
+        <div class="kv"><span>Crew</span><b id="crew-text"></b></div>
+        <div class="kv"><span>Sail set</span><b id="sail-text"></b></div>
+        <div class="kv"><span>Speed</span><b id="speed-text"></b></div>
+        <div class="kv"><span>Guns</span><b id="guns-text"></b></div>
+        <div class="kv"><span>Wind</span><b id="wind-text"></b></div>
+        <div class="kv"><span>Point of sail</span><b id="point-text"></b></div>
+      </section>
+
+      <section class="card" id="cargo-card">
+        <h2>Cargo Hold <span id="hold-text" class="dim"></span></h2>
+        <ul id="hold-list"></ul>
+        <p class="dim small">A full hold sails slower. Crew work the guns faster. Both eat into the purse — that is the trade.</p>
+      </section>
+
+      <section class="card hidden" id="port-panel">
+        <h2 id="port-name">Port</h2>
+        <div id="trade-rows"></div>
+        <div class="port-actions">
+          <button id="hire-btn" type="button">Hire a hand (6)</button>
+          <button id="repair-btn" type="button">Repair hull (2/pt)</button>
+        </div>
+        <p id="port-msg" class="small"></p>
+      </section>
+
+      <section class="card" id="log-card">
+        <h2>Ship's Log</h2>
+        <ul id="log-list"></ul>
+      </section>
+    </aside>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
